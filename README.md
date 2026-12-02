@@ -5,7 +5,7 @@
 An interactive studio for writing and grading prompts. An LLM judge scores your prompt on six criteria (**Role, Goal, Context, Constraints, Format, Style**) using strict JSON-schema output, explains each score, and generates an optimized rewrite.
 
 **🔗 Live demo:****🔗 Live demo:https://prompt-lab-3cwv.onrender.com
-![PROMPT·LAB screenshot](screenshot.png)
+![PROMPT·LAB screenshot](Screenshot.png)
 
 ## Features
 
