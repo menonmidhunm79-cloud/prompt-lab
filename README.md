@@ -4,7 +4,7 @@
 
 An interactive studio for writing and grading prompts. An LLM judge scores your prompt on six criteria (**Role, Goal, Context, Constraints, Format, Style**) using strict JSON-schema output, explains each score, and generates an optimized rewrite.
 
-**🔗 Live demo:** _coming soon_
+**🔗 Live demo:****🔗 Live demo:https://prompt-lab-3cwv.onrender.com
 
 ## Features
 
@@ -37,8 +37,13 @@ Click the **Open in Colab** badge above, run cell 1 (installs packages and asks 
 
 ## Deploy your own copy
 
-- **Hugging Face Spaces:** create a Space with SDK = Docker, upload `app.py`, `Dockerfile` and `requirements.txt`, and add `GROQ_API_KEY` under *Settings → Variables and secrets*.
-- **Render:** New → Web Service → connect this repo. Build command `pip install -r requirements.txt`. The start command comes from `Procfile`. Add `GROQ_API_KEY` as an environment variable.
+This app is hosted on [Render](https://render.com) (free plan):
+
+1. New → Web Service → connect this repo
+2. Language: **Python 3**
+3. Build command: `pip install -r requirements.txt`
+4. Start command: `gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120 app:app`
+5. Add `GROQ_API_KEY` as an environment variable
 
 ## Project structure
 
