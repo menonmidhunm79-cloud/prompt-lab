@@ -1,2 +1,3 @@
-groq
-flask
+flask>=3.0
+groq>=0.11
+gunicorn>=22.0

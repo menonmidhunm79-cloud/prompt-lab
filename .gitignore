@@ -1,8 +1,5 @@
-.ipynb_checkpoints/
 __pycache__/
 *.pyc
 .env
-*.key
-/content/
-prompt_studio_exports/
-.DS_Store
+.venv/
+venv/

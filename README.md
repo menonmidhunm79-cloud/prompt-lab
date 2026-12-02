@@ -1,46 +1,60 @@
-# PROMPT·LAB — Electro-Biomorph Prompt Evaluation Studio
+---
+title: PROMPT LAB
+emoji: ⚡
+colorFrom: green
+colorTo: red
+sdk: docker
+app_port: 7860
+pinned: false
+---
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/prompt-lab/blob/main/Prompt_Studio_Biomorph.ipynb)
+# ⚡ PROMPT·LAB — Electro-Biomorph Prompt Evaluation Studio
 
-Write a prompt, get it scored by an AI judge on six pillars, then watch it evolve.
-Runs entirely in Google Colab (Python + Flask + vanilla HTML/JS). No Streamlit.
+An interactive studio for writing and grading prompts. Pick a domain (Business, HR, …) and difficulty, write a prompt, and get it scored against a rubric by an LLM — with strengths, weaknesses, missing components and an optimized rewrite. A **Battle** mode runs two prompts side by side, and your history can be exported as JSON or a Markdown report.
 
-![Hero](assets/hero.png)
-![Dashboard](assets/dashboard.png)
+Powered by [Groq](https://groq.com) (`gpt-oss-20b`, `gpt-oss-120b`, `llama-3.3-70b-versatile`).
 
-## What it does
-- **LLM-as-a-judge** scoring across Role, Goal, Context, Constraints, Format and Style (0–10 each, overall /100 calculated in Python)
-- **Structured output**: strict JSON schema on gpt-oss models, with an automatic plain-JSON fallback for other models
-- **Radar chart** that overlays your previous attempt, animated gauge, expandable per-criterion feedback
-- **Optimized prompt** with copy / use-in-editor / re-evaluate
-- **Battle test**: run your prompt and the optimized one side by side
-- **Improvement journey**: score chart + attempt history, click to restore any version
-- **Live quick-scan** of the six pillars while you type (instant, client-side heuristics)
-- **Challenge picker**: 5 domains x 3 difficulty levels
-- **Export** a Markdown report or JSON history
+**🔗 Live demo:** _add your link here_
 
-## UI / motion
-- Spring-physics smooth caret in the prompt box
-- Scroll-driven kinetic typography and converging pillar icons
-- Cursor-reactive letters, text-scramble labels
-- Direct-follow dot vs spring-follow orb
-- Clip-path "reel" popover with custom media controls (canvas-generated, no video file)
-- Live "dial" panel to tune spring stiffness, damping, mass, glow and font size
-- Charcoal black / forest green / crimson electro-biomorph theme
+![screenshot](screenshot.png)
 
-## Run it
-1. Get a free API key at <https://console.groq.com/keys>
-2. Click the **Open in Colab** badge above (or upload `Prompt_Studio_Biomorph.ipynb` to Colab)
-3. Run **cell 1** and paste your key when asked (it is never stored in the notebook)
-4. Run **cell 2**; click **OPEN PROMPT·LAB IN A NEW TAB** (or use the inline copy)
+## Run locally
 
-> The link comes from Colab's port proxy: it only works while the runtime is running, and only for the Google account that owns the notebook.
+```bash
+git clone https://github.com/<your-username>/prompt-lab.git
+cd prompt-lab
+pip install -r requirements.txt
+export GROQ_API_KEY=your_key_here      # Windows PowerShell: $env:GROQ_API_KEY="your_key_here"
+python app.py
+```
 
-## Tech
-Python · Flask · Groq API (`openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `llama-3.3-70b-versatile`) · hand-rolled SVG/canvas charts · Web Animations API
+Open http://localhost:7860.
 
-## Credits
-Motion ideas inspired by [Skiper UI](https://skiper-ui.com) (gxuri). Re-implemented in vanilla JS.
+Get a free API key at https://console.groq.com/keys.
 
-## License
-MIT
+## Run in Google Colab
+
+The original notebook is in `notebooks/Prompt_Studio_Biomorph.ipynb` — run cell 1 (installs packages and asks for your key), then cell 2.
+
+## Deploy
+
+- **Hugging Face Spaces (Docker):** create a Space with SDK = Docker, push this repo, and add `GROQ_API_KEY` under *Settings → Variables and secrets*.
+- **Render:** New → Web Service → connect this repo. Build command `pip install -r requirements.txt`, start command from `Procfile`, and add `GROQ_API_KEY` as an environment variable.
+
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `GROQ_API_KEY` | — (required) | Your Groq API key |
+| `MAX_PROMPT_CHARS` | `6000` | Longest prompt the server will accept |
+| `PORT` | `7860` | Port to listen on |
+
+## Project structure
+
+```
+app.py               # Flask server + the whole UI (HTML/CSS/JS)
+requirements.txt
+Dockerfile           # for Hugging Face Spaces / any Docker host
+Procfile             # for Render / Heroku-style hosts
+notebooks/           # original Colab notebook
+```
