@@ -1,60 +1,56 @@
----
-title: PROMPT LAB
-emoji: ⚡
-colorFrom: green
-colorTo: red
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # ⚡ PROMPT·LAB — Electro-Biomorph Prompt Evaluation Studio
 
-An interactive studio for writing and grading prompts. Pick a domain (Business, HR, …) and difficulty, write a prompt, and get it scored against a rubric by an LLM — with strengths, weaknesses, missing components and an optimized rewrite. A **Battle** mode runs two prompts side by side, and your history can be exported as JSON or a Markdown report.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/menonmidhunm79-cloud/prompt-lab/blob/main/Prompt_Studio_Biomorph.ipynb)
 
-Powered by [Groq](https://groq.com) (`gpt-oss-20b`, `gpt-oss-120b`, `llama-3.3-70b-versatile`).
+An interactive studio for writing and grading prompts. An LLM judge scores your prompt on six criteria (**Role, Goal, Context, Constraints, Format, Style**) using strict JSON-schema output, explains each score, and generates an optimized rewrite.
 
-**🔗 Live demo:** _add your link here_
+**🔗 Live demo:** _coming soon_
 
-![screenshot](screenshot.png)
+## Features
+
+- 🎯 **Challenge picker:** choose a domain (Business, HR, …) and a difficulty level
+- 🧑‍⚖️ **LLM-as-a-judge scoring** with strengths, weaknesses, missing components and recommendations
+- ✨ **Optimized prompt** generated for you
+- 📊 **Radar chart** of your six scores, plus a score history
+- ⚔️ **Battle mode:** run two prompts side by side and compare their outputs
+- ⚡ **Live quick-scan** in the browser as you type
+- 💾 **Export** your history as JSON or a Markdown report
+- 🌿 Custom electro-biomorph UI with a spring-physics caret and kinetic typography
+
+Powered by [Groq](https://groq.com) (`gpt-oss-20b`, `gpt-oss-120b`, `llama-3.3-70b-versatile`). Built with Python, Flask and vanilla HTML/CSS/JS.
 
 ## Run locally
 
 ```bash
-git clone https://github.com/<your-username>/prompt-lab.git
+git clone https://github.com/menonmidhunm79-cloud/prompt-lab.git
 cd prompt-lab
 pip install -r requirements.txt
 export GROQ_API_KEY=your_key_here      # Windows PowerShell: $env:GROQ_API_KEY="your_key_here"
 python app.py
 ```
 
-Open http://localhost:7860.
-
-Get a free API key at https://console.groq.com/keys.
+Open http://localhost:7860. Get a free API key at https://console.groq.com/keys.
 
 ## Run in Google Colab
 
-The original notebook is in `notebooks/Prompt_Studio_Biomorph.ipynb` — run cell 1 (installs packages and asks for your key), then cell 2.
+Click the **Open in Colab** badge above, run cell 1 (installs packages and asks for your Groq key), then run cell 2.
 
-## Deploy
+## Deploy your own copy
 
-- **Hugging Face Spaces (Docker):** create a Space with SDK = Docker, push this repo, and add `GROQ_API_KEY` under *Settings → Variables and secrets*.
-- **Render:** New → Web Service → connect this repo. Build command `pip install -r requirements.txt`, start command from `Procfile`, and add `GROQ_API_KEY` as an environment variable.
-
-## Configuration
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `GROQ_API_KEY` | — (required) | Your Groq API key |
-| `MAX_PROMPT_CHARS` | `6000` | Longest prompt the server will accept |
-| `PORT` | `7860` | Port to listen on |
+- **Hugging Face Spaces:** create a Space with SDK = Docker, upload `app.py`, `Dockerfile` and `requirements.txt`, and add `GROQ_API_KEY` under *Settings → Variables and secrets*.
+- **Render:** New → Web Service → connect this repo. Build command `pip install -r requirements.txt`. The start command comes from `Procfile`. Add `GROQ_API_KEY` as an environment variable.
 
 ## Project structure
 
 ```
-app.py               # Flask server + the whole UI (HTML/CSS/JS)
+app.py                         # Flask server + the full UI
+Prompt_Studio_Biomorph.ipynb   # original Colab notebook
 requirements.txt
-Dockerfile           # for Hugging Face Spaces / any Docker host
-Procfile             # for Render / Heroku-style hosts
-notebooks/           # original Colab notebook
+Dockerfile                     # for Hugging Face Spaces / Docker hosts
+Procfile                       # for Render
+LICENSE
 ```
+
+## License
+
+See [LICENSE](LICENSE).
